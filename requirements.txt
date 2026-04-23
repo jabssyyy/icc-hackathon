@@ -1,0 +1,15 @@
+numpy
+pandas
+neurokit2 
+heartpy 
+numpy 
+pandas 
+scipy 
+mne 
+pyhrv
+cvxopt
+interpret 
+shap 
+scikit-learn 
+matplotlib 
+joblib
