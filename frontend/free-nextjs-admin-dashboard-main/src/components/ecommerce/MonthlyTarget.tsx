@@ -1,19 +1,23 @@
 "use client";
-// import Chart from "react-apexcharts";
 import { ApexOptions } from "apexcharts";
-
 import dynamic from "next/dynamic";
 import { Dropdown } from "../ui/dropdown/Dropdown";
 import { MoreDotIcon } from "@/icons";
 import { useState } from "react";
 import { DropdownItem } from "../ui/dropdown/DropdownItem";
-// Dynamically import the ReactApexChart component
-const ReactApexChart = dynamic(() => import("react-apexcharts"), {
-  ssr: false,
-});
+import { useDashboardData } from "@/hooks/useDashboardData";
+
+const ReactApexChart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 export default function MonthlyTarget() {
-  const series = [65.66];
+  const { data, loading } = useDashboardData();
+
+  const readiness = data?.readiness ?? 65.66;
+  const target = data?.target ?? 85.0;
+  const increase = parseFloat((target - readiness).toFixed(1));
+  const projected = parseFloat((readiness + increase * 0.1).toFixed(1));
+
+  const series = [readiness];
   const options: ApexOptions = {
     colors: ["#465FFF"],
     chart: {
@@ -121,7 +125,7 @@ export default function MonthlyTarget() {
           </div>
 
           <span className="absolute left-1/2 top-full -translate-x-1/2 -translate-y-[95%] rounded-full bg-success-50 px-3 py-1 text-xs font-medium text-success-600 dark:bg-success-500/15 dark:text-success-500">
-            +10%
+            {loading ? "…" : `+${increase}%`}
           </span>
         </div>
         
@@ -133,7 +137,7 @@ export default function MonthlyTarget() {
             Target
           </p>
           <p className="flex items-center justify-center gap-1 text-base font-semibold text-gray-800 dark:text-white/90 sm:text-lg">
-            85%
+            {loading ? "…" : `${target}%`}
             <svg
               width="16"
               height="16"
@@ -158,7 +162,7 @@ export default function MonthlyTarget() {
             Increase
           </p>
           <p className="flex items-center justify-center gap-1 text-base font-semibold text-gray-800 dark:text-white/90 sm:text-lg">
-            10%
+            {loading ? "…" : `${increase}%`}
             <svg
               width="16"
               height="16"
@@ -183,7 +187,7 @@ export default function MonthlyTarget() {
             Projected
           </p>
           <p className="flex items-center justify-center gap-1 text-base font-semibold text-gray-800 dark:text-white/90 sm:text-lg">
-            73%
+            {loading ? "…" : `${projected}%`}
             <svg
               width="16"
               height="16"
